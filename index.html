@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Onde Você Estiver</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      overflow: hidden;
+      background: #000;
+      color: white;
+      height: 100vh;
+    }
+
+    .background {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at top left, rgba(59,130,246,0.2), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(255,215,0,0.12), transparent 30%),
+        linear-gradient(to bottom, #000, #020617, #000);
+      z-index: -2;
+    }
+
+    .particles,
+    .stars {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .particle {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.5;
+      animation: float 8s infinite ease-in-out;
+    }
+
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: twinkle 3s infinite ease-in-out;
+    }
+
+    .container {
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 1000px;
+      min-height: 750px;
+      padding: 60px;
+      border-radius: 30px;
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 0 40px rgba(0,0,0,0.5);
+      text-align: center;
+      animation: fadeIn 2s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .subtitle {
+      color: #9ca3af;
+      letter-spacing: 8px;
+      text-transform: uppercase;
+      font-size: 12px;
+      margin-bottom: 30px;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 7vw, 5rem);
+      font-weight: 300;
+      line-height: 1.2;
+      margin-bottom: 30px;
+    }
+
+    h1 span {
+      color: #fef3c7;
+    }
+
+    .description {
+      color: #d4d4d8;
+      font-size: 1.2rem;
+      line-height: 1.8;
+      max-width: 700px;
+      margin: 0 auto 50px;
+    }
+
+    .button {
+      padding: 18px 40px;
+      border: none;
+      border-radius: 20px;
+      background: white;
+      color: black;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.4s;
+    }
+
+    .button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 30px rgba(255,255,255,0.3);
+    }
+
+    .gallery {
+      margin-top: 40px;
+      position: relative;
+      min-height: 500px;
+    }
+
+    .photo-card {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: scale(0.95);
+      transition: 1.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .photo-card.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .photo-card img {
+      width: 280px;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 30px;
+      margin-bottom: 25px;
+      border: 2px solid rgba(255,255,255,0.15);
+      box-shadow: 0 0 40px rgba(255,255,255,0.1);
+    }
+
+    .photo-card h2 {
+      font-size: 2rem;
+      font-weight: 300;
+      margin-bottom: 15px;
+      color: #fef3c7;
+    }
+
+    .photo-card p {
+      max-width: 600px;
+      line-height: 1.8;
+      color: #e4e4e7;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .footer {
+      position: absolute;
+      bottom: 30px;
+      width: 100%;
+      text-align: center;
+      color: #71717a;
+      letter-spacing: 4px;
+      font-size: 12px;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0px);
+        opacity: 0.2;
+      }
+
+      50% {
+        transform: translateY(-20px);
+        opacity: 1;
+      }
+
+      100% {
+        transform: translateY(0px);
+        opacity: 0.2;
+      }
+    }
+
+    @keyframes twinkle {
+      0%, 100% {
+        opacity: 0.2;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 1;
+        transform: scale(1.8);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        opacity: 0.4;
+      }
+
+      50% {
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .card {
+        padding: 40px 25px;
+      }
+
+      .description {
+        font-size: 1rem;
+      }
+
+      .photo-card img {
+        width: 220px;
+        height: 220px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="background"></div>
+
+  <div class="particles" id="particles"></div>
+  <div class="stars" id="stars"></div>
+
+  <main class="container">
+    <section class="card">
+
+      <p class="subtitle">Para minha mãe</p>
+
+      <h1>
+        Onde você estiver...<br>
+        <span>eu estarei com você.</span>
+      </h1>
+
+      <p class="description">
+        Existem pessoas que carregamos dentro da alma.
+        Mesmo quando o tempo passa,
+        mesmo quando tudo muda,
+        a presença delas continua vivendo dentro da gente.
+      </p>
+
+      <button class="button" id="startButton">
+        Entrar na história
+      </button>
+
+      <div class="gallery hidden" id="gallery">
+
+        <div class="photo-card active">
+          <img src="img/crianca.jpg" alt="Infância">
+
+          <h2>Infância</h2>
+
+          <p>
+            Foi aqui que tudo começou.
+            Os primeiros passos,
+            os primeiros abraços,
+            os primeiros momentos ao seu lado.
+          </p>
+        </div>
+
+        <div class="photo-card">
+          <img src="img/adolescente.jpg" alt="Adolescência">
+
+          <h2>Adolescência</h2>
+
+          <p>
+            Mesmo durante as mudanças da vida,
+            você continuou sendo meu porto seguro.
+          </p>
+        </div>
+
+        <div class="photo-card">
+          <img src="img/adulto.jpg" alt="Vida adulta">
+
+          <h2>Hoje</h2>
+
+          <p>
+            E agora eu entendo ainda mais tudo o que você fez por mim.
+            Onde você estiver...
+            eu estarei com você.
+          </p>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <div class="footer">
+    Feliz Dia das Mães ❤️
+  </div>
+
+  <audio id="music" loop>
+    <source src="music/musica.mp3" type="audio/mp3">
+  </audio>
+
+  <script>
+    const particlesContainer = document.getElementById('particles');
+    const starsContainer = document.getElementById('stars');
+    const startButton = document.getElementById('startButton');
+    const gallery = document.getElementById('gallery');
+    const cards = document.querySelectorAll('.photo-card');
+    const music = document.getElementById('music');
+
+    for (let i = 0; i < 50; i++) {
+      const particle = document.createElement('div');
+
+      particle.classList.add('particle');
+
+      particle.style.left = Math.random() * 100 + '%';
+      particle.style.top = Math.random() * 100 + '%';
+      particle.style.animationDelay = Math.random() * 5 + 's';
+      particle.style.animationDuration = 5 + Math.random() * 10 + 's';
+
+      particlesContainer.appendChild(particle);
+    }
+
+    for (let i = 0; i < 80; i++) {
+      const star = document.createElement('div');
+
+      star.classList.add('star');
+
+      star.style.left = Math.random() * 100 + '%';
+      star.style.top = Math.random() * 100 + '%';
+      star.style.animationDelay = Math.random() * 5 + 's';
+
+      starsContainer.appendChild(star);
+    }
+
+    startButton.addEventListener('click', () => {
+      music.volume = 0.3;
+      music.play();
+
+      gallery.classList.remove('hidden');
+
+      startButton.style.display = 'none';
+
+      let current = 0;
+
+      setInterval(() => {
+        cards[current].classList.remove('active');
+
+        current = (current + 1) % cards.length;
+
+        cards[current].classList.add('active');
+      }, 5000);
+    });
+  </script>
+
+</body>
+</html>
